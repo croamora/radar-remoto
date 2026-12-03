@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Ofertas verificadas de trabajo remoto en informática para profesionales en Chile.">
+  <title>Radar remoto — empleos TI desde Chile</title>
+  <style>
+    :root { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #192c29; background: #f7f7f2; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: auto; }
+    header { border-bottom: 1px solid #dce3dc; background: #fafbf7; }
+    .top { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { display: flex; gap: 11px; align-items: center; font-size: 15px; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
+    .mark { display: grid; place-items: center; width: 34px; height: 34px; background: #12604c; color: white; border-radius: 10px; font-size: 21px; }
+    .top-note { font-size: 12px; color: #60736b; }
+    .hero { padding: 70px 0 58px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; }
+    .eyebrow { color: #177056; font-size: 11px; text-transform: uppercase; font-weight: 800; letter-spacing: .15em; }
+    h1 { max-width: 780px; margin: 15px 0 18px; font-size: clamp(43px, 6.3vw, 78px); line-height: 1.04; letter-spacing: -.075em; font-weight: 750; }
+    h1 em { font-style: normal; color: #177056; }
+    .intro { max-width: 580px; margin: 0; color: #5b6d65; line-height: 1.6; font-size: 16px; }
+    .hero-stamp { text-align: right; min-width: 148px; border-left: 1px solid #cfdad1; padding-left: 24px; }
+    .hero-stamp strong { display: block; font-size: 38px; line-height: 1; letter-spacing: -.08em; }
+    .hero-stamp span { color: #65776e; font-size: 12px; line-height: 1.5; }
+    .panel { border: 1px solid #dce5dd; border-radius: 16px; background: #fff; padding: 20px; box-shadow: 0 15px 45px #1c483609; }
+    .filters { display: grid; grid-template-columns: minmax(180px, 2fr) minmax(140px, 1fr) minmax(140px, 1fr); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 8px; font-size: 11px; color: #667a70; text-transform: uppercase; font-weight: 750; letter-spacing: .09em; }
+    .field input, .field select { width: 100%; height: 44px; padding: 0 13px; border: 1px solid #d9e3db; border-radius: 8px; color: #233a32; background: #fafbf8; outline-color: #177056; font-size: 14px; letter-spacing: 0; font-weight: 400; text-transform: none; }
+    .filter-foot { margin-top: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; align-items: center; color: #64766d; font-size: 12px; }
+    .toggle { border: 0; background: none; color: #176d54; padding: 2px 0; font-size: 12px; font-weight: 700; }
+    .toggle[aria-pressed="true"] { color: #fff; background: #176d54; padding: 7px 11px; border-radius: 6px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 43px 0 17px; }
+    h2 { margin: 0; font-size: 21px; letter-spacing: -.045em; }
+    .section-head span { font-size: 12px; color: #718078; }
+    .list { display: grid; gap: 10px; }
+    .job { background: #fff; border: 1px solid #e0e7df; border-radius: 13px; padding: 23px 25px; display: grid; grid-template-columns: 53px 1fr auto; gap: 20px; align-items: start; }
+    .logo { width: 49px; height: 49px; border-radius: 10px; display: grid; place-items: center; background: #e8f2e9; color: #18634c; font-weight: 800; font-size: 15px; letter-spacing: -.06em; }
+    .job:nth-child(3n+2) .logo { background: #e9eef5; color: #365875; }
+    .job:nth-child(3n) .logo { background: #f5eee3; color: #82603a; }
+    .meta { font-size: 12px; color: #6b7b72; display: flex; flex-wrap: wrap; gap: 5px 9px; align-items: center; }
+    .meta b { color: #234438; }
+    .job h3 { margin: 8px 0 8px; font-size: 19px; letter-spacing: -.035em; line-height: 1.25; }
+    .job p { margin: 0; color: #607168; font-size: 13px; line-height: 1.55; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .chips span { padding: 5px 8px; border-radius: 5px; background: #f1f5f0; color: #456154; font-size: 11px; font-weight: 650; }
+    .side { min-width: 146px; display: flex; flex-direction: column; align-items: end; gap: 10px; text-align: right; }
+    .salary { font-size: 14px; font-weight: 750; color: #195c45; white-space: nowrap; }
+    .salary small { display: block; color: #849087; font-weight: 400; font-size: 11px; margin-top: 2px; }
+    .apply { display: inline-block; padding: 10px 15px; background: #175f49; color: #fff; border-radius: 7px; font-size: 12px; font-weight: 750; text-decoration: none; white-space: nowrap; }
+    .apply:hover, .apply:focus-visible { background: #0b4635; }
+    .save { border: 0; background: none; padding: 2px; font-size: 12px; color: #65786e; }
+    .save[aria-pressed="true"] { color: #12604c; font-weight: 800; }
+    .empty { padding: 48px 20px; border: 1px dashed #b4c8b7; border-radius: 12px; color: #62756a; text-align: center; }
+    .disclaimer { margin: 32px 0 60px; padding: 22px 26px; border-radius: 12px; background: #eaf1e9; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; font-size: 13px; line-height: 1.6; color: #455d50; }
+    .disclaimer p { margin: 0; max-width: 720px; }
+    .disclaimer a { color: #11664b; font-weight: 750; text-underline-offset: 3px; }
+    footer { border-top: 1px solid #dce3dc; padding: 23px 0 32px; color: #77887d; font-size: 12px; }
+    @media (max-width: 740px) {
+      .hero { grid-template-columns: 1fr; padding: 52px 0 37px; }
+      .hero-stamp { text-align: left; border-left: 0; padding: 0; }
+      .hero-stamp strong { display: inline; margin-right: 7px; font-size: 23px; }
+      .filters { grid-template-columns: 1fr 1fr; }
+      .filters .field:first-child { grid-column: 1 / -1; }
+      .job { grid-template-columns: 42px 1fr; gap: 13px; padding: 18px; }
+      .logo { width: 40px; height: 40px; }
+      .side { grid-column: 2; min-width: 0; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; width: 100%; text-align: left; }
+      .salary { margin-right: auto; }
+      .save { order: 2; }
+    }
+    @media (max-width: 420px) { .wrap { width: min(100% - 28px, 1160px); } .top-note { display: none; } .filters { grid-template-columns: 1fr; } .filters .field:first-child { grid-column: auto; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap top"><a class="brand" href="#inicio"><span class="mark" aria-hidden="true">↗</span> Radar remoto<span style="color:#98a99d">/ CL</span></a><span class="top-note">Selección editorial · 03 dic 2026</span></div></header>
+  <main id="inicio" class="wrap">
+    <section class="hero" aria-labelledby="titulo">
+      <div><div class="eyebrow">Oportunidades TI · Chile + remoto</div><h1 id="titulo">Tu próximo trabajo, <em>desde donde estés.</em></h1><p class="intro">Ofertas reales para ingeniería informática y desarrollo de software. Revisadas en portales de empleo con postulación directa y condiciones de trabajo visibles.</p></div>
+      <div class="hero-stamp"><strong>09</strong><span>ofertas seleccionadas<br>en 2 portales</span></div>
+    </section>
+    <section class="panel" aria-label="Filtrar empleos">
+      <div class="filters">
+        <label class="field">Buscar por cargo o tecnología<input id="search" type="search" placeholder="Ej. Java, React, DevOps…" autocomplete="off"></label>
+        <label class="field">Especialidad<select id="area"><option value="">Todas las áreas</option><option value="fullstack">Full-stack</option><option value="backend">Backend</option><option value="devops">DevOps / SRE</option></select></label>
+        <label class="field">Portal<select id="source"><option value="">Todos los portales</option><option value="getonbrd">Get on Board</option><option value="chiletrabajos">Chiletrabajos</option></select></label>
+      </div>
+      <div class="filter-foot"><span>Solo vacantes que admiten trabajo 100% remoto desde Chile. Algunos cargos requieren reuniones puntuales.</span><button class="toggle" id="favorites" type="button" aria-pressed="false">☆ Ver guardados</button></div>
+    </section>
+    <div class="section-head"><h2>Ofertas encontradas</h2><span id="count" aria-live="polite">9 resultados</span></div>
+    <section class="list" id="jobs" aria-label="Ofertas de trabajo remoto">
+      <article class="job" data-id="gob-65328" data-area="backend" data-source="getonbrd"><div class="logo" aria-hidden="true">23</div><div><div class="meta"><b>23people · Equifax</b><span>Get on Board</span><span>·</span><time datetime="2026-12-03">03 dic 2026</time></div><h3>Semi Senior Developer Back-end Golang</h3><p>Detección de fraude en tiempo real con Go y AWS. Remoto solo desde Chile; exige inglés B2 y experiencia en APIs.</p><div class="chips"><span>Go</span><span>AWS</span><span>Backend</span><span>Inglés B2</span></div></div><div class="side"><div class="salary">USD 2.300–2.500<small>bruto / mes</small></div><a class="apply" href="https://www.getonbrd.com/jobs/programacion/semi-senior-developer-backend-golang-bilingue-23people-remote" target="_blank" rel="noopener noreferrer" aria-label="Ver oferta Golang en Get on Board (abre nueva pestaña)">Ver oferta ↗</a><button class="save" type="button" aria-pressed="false" aria-label="Guardar oferta Golang">☆ Guardar</button></div></article>
+      <article class="job" data-id="cht-3943630" data-area="fullstack" data-source="chiletrabajos"><div class="logo" aria-hidden="true">Sn</div><div><div class="meta"><b>Snout</b><span>Chiletrabajos</span><span>·</span><time datetime="2026-12-03">03 dic 2026</time></div><h3>Desarrollador/a Full Stack · Web + Mobile</h3><p>Marketplace de mascotas: React Native, Expo, Next.js y NestJS. Remoto desde Latinoamérica con horario de Chile y turnos de soporte; inicio enero 2027.</p><div class="chips"><span>React Native</span><span>Next.js</span><span>NestJS</span><span>LATAM</span></div></div><div class="side"><div class="salary">A convenir<small>40 h / semana</small></div><a class="apply" href="https://www.chiletrabajos.cl/trabajo/desarrollador-a-full-stack-react-native-nextjs-nestjs-3943630" target="_blank" rel="noopener noreferrer" aria-label="Ver oferta Snout en Chiletrabajos (abre nueva pestaña)">Ver oferta ↗</a><button class="save" type="button" aria-pressed="false" aria-label="Guardar oferta Snout">☆ Guardar</button></div></article>
+      <article class="job" data-id="cht-3942669" data-area="backend" data-source="chiletrabajos"><div class="logo" aria-hidden="true">OD</div><div><div class="meta"><b>Opendev · sector salud</b><span>Chiletrabajos</span><span>·</span><time datetime="2026-12-02">02 dic 2026</time></div><h3>Desarrollador/a .NET Senior</h3><p>Desarrollo .NET y revisión de código asistido por IA. 100% remoto, residencia en Chile, 5+ años de experiencia y disponibilidad inmediata.</p><div class="chips"><span>C#</span><span>.NET</span><span>Senior</span><span>Chile</span></div></div><div class="side"><div class="salary">No informado<small>jornada completa</small></div><a class="apply" href="https://www.chiletrabajos.cl/trabajo/desarrollador-a-net-senior-100-remoto-3942669" target="_blank" rel="noopener noreferrer" aria-label="Ver oferta .NET senior en Chiletrabajos (abre nueva pestaña)">Ver oferta ↗</a><button class="save" type="button" aria-pressed="false" aria-label="Guardar oferta .NET senior">☆ Guardar</button></div></article>
+      <article class="job" data-id="gob-65335" data-area="fullstack" data-source="getonbrd"><div class="logo" aria-hidden="true">BC</div><div><div class="meta"><b>BC Tecnología</b><span>Get on Board</span><span>·</span><time datetime="2026-12-01">01 dic 2026</time></div><h3>Desarrollador Full-Stack</h3><p>JavaScript, Node.js, Angular, Java y Spring Boot. Requiere al menos 2 años de experiencia; 100% remoto desde Chile.</p><div class="chips"><span>Angular</span><span>Node.js</span><span>Java</span><span>Chile</span></div></div><div class="side"><div class="salary">USD 1.900–2.000<small>bruto / mes</small></div><a class="apply" href="https://www.getonbrd.com/empleos/programacion/desarrollador-full-stack-bc-tecnologia-remote-58ae" target="_blank" rel="noopener noreferrer" aria-label="Ver oferta BC Tecnología en Get on Board (abre nueva pestaña)">Ver oferta ↗</a><button class="save" type="button" aria-pressed="false" aria-label="Guardar oferta BC Tecnología">☆ Guardar</button></div></article>
+      <article class="job" data-id="cht-3935880" data-area="devops" data-source="chiletrabajos"><div class="logo" aria-hidden="true">IT</div><div><div class="meta"><b>IT Hunters</b><span>Chiletrabajos</span><span>·</span><time datetime="2026-11-30">30 nov 2026</time></div><h3>DevOps / SRE Senior</h3><p>Kubernetes, Argo CD, GitOps y observabilidad. Contractor vía Deel; 100% remoto desde Chile, Colombia o Perú. Exige 6+ años.</p><div class="chips"><span>Kubernetes</span><span>GitOps</span><span>Senior</span><span>Contractor</span></div></div><div class="side"><div class="salary">No informado<small>jornada completa</small></div><a class="apply" href="https://www.chiletrabajos.cl/trabajo/devops-sre-senior-3935880" target="_blank" rel="noopener noreferrer" aria-label="Ver oferta DevOps en Chiletrabajos (abre nueva pestaña)">Ver oferta ↗</a><button class="save" type="button" aria-pressed="false" aria-label="Guardar oferta DevOps">☆ Guardar</button></div></article>
+      <article class="job" data-id="gob-64809" data-area="fullstack" data-source="getonbrd"><div class="logo" aria-hidden="true">Al</div><div><div class="meta"><b>Alluxi</b><span>Get on Board</span><span>·</span><time datetime="2026-11-30">30 nov 2026</time></div><h3>Desarrollador Semi Senior Vue y C#</h3><p>Producto web con Vue 3, .NET y SQL Server. Remoto internacional; pide 4+ años, inglés B2 y disponibilidad para horario CST.</p><div class="chips"><span>Vue 3</span><span>C#</span><span>.NET</span><span>Inglés B2</span></div></div><div class="side"><div class="salary">USD 1.500–2.500<small>bruto / mes</small></div><a class="apply" href="https://www.getonbrd.com/empleos/programacion/desarrollador-semi-senior-vue-y-c-net-alluxi-remote-d2a3" target="_blank" rel="noopener noreferrer" aria-label="Ver oferta Alluxi en Get on Board (abre nueva pestaña)">Ver oferta ↗</a><button class="save" type="button" aria-pressed="false" aria-label="Guardar oferta Alluxi">☆ Guardar</button></div></article>
+      <article class="job" data-id="gob-65204" data-area="backend" data-source="getonbrd"><div class="logo" aria-hidden="true">Ap</div><div><div class="meta"><b>Apside</b><span>Get on Board</span><span>·</span><time datetime="2026-11-25">25 nov 2026</time></div><h3>Back-end Developer · Java</h3><p>Java 17, Quarkus o Spring Boot, microservicios y AWS. 100% remoto desde Chile; desde 2 años de experiencia.</p><div class="chips"><span>Java</span><span>Spring Boot</span><span>AWS</span><span>Chile</span></div></div><div class="side"><div class="salary">USD 900–1.200<small>bruto / mes</small></div><a class="apply" href="https://www.getonbrd.com/empleos/programacion/backend-developer-apside-remote-85f0" target="_blank" rel="noopener noreferrer" aria-label="Ver oferta Apside en Get on Board (abre nueva pestaña)">Ver oferta ↗</a><button class="save" type="button" aria-pressed="false" aria-label="Guardar oferta Apside">☆ Guardar</button></div></article>
+      <article class="job" data-id="gob-65146" data-area="fullstack" data-source="getonbrd"><div class="logo" aria-hidden="true">Wi</div><div><div class="meta"><b>WiTi</b><span>Get on Board</span><span>·</span><time datetime="2026-11-23">23 nov 2026</time></div><h3>Full-Stack · NestJS + Angular/React</h3><p>Plataforma de publicidad para retail. Remoto desde Chile; exige TypeScript, AWS y disponibilidad para reuniones presenciales ocasionales en Santiago.</p><div class="chips"><span>TypeScript</span><span>NestJS</span><span>React / Angular</span><span>Chile</span></div></div><div class="side"><div class="salary">No informado<small>jornada completa</small></div><a class="apply" href="https://www.getonbrd.com/jobs/programming/desarrollador-a-full-stack-nestjs-angular-react-witi-remote" target="_blank" rel="noopener noreferrer" aria-label="Ver oferta WiTi en Get on Board (abre nueva pestaña)">Ver oferta ↗</a><button class="save" type="button" aria-pressed="false" aria-label="Guardar oferta WiTi">☆ Guardar</button></div></article>
+      <article class="job" data-id="cht-3936159" data-area="backend" data-source="chiletrabajos"><div class="logo" aria-hidden="true">VÚ</div><div><div class="meta"><b>Valor Único</b><span>Chiletrabajos</span><span>·</span><time datetime="2026-11-20">20 nov 2026</time></div><h3>Desarrollador Backend con Full Stack</h3><p>Modernización de sistemas .NET y Oracle PL/SQL. 100% remoto; considera experiencia freelance y proyectos demostrables desde 1 año.</p><div class="chips"><span>C#</span><span>.NET 10</span><span>Oracle</span><span>Junior a senior</span></div></div><div class="side"><div class="salary">No informado<small>jornada completa</small></div><a class="apply" href="https://www.chiletrabajos.cl/trabajo/desarrollador-backend-con-full-stack-modalidad-remota-3936159" target="_blank" rel="noopener noreferrer" aria-label="Ver oferta Valor Único en Chiletrabajos (abre nueva pestaña)">Ver oferta ↗</a><button class="save" type="button" aria-pressed="false" aria-label="Guardar oferta Valor Único">☆ Guardar</button></div></article>
+    </section>
+    <p class="empty" id="empty" hidden>No encontramos resultados con estos filtros. Prueba otra tecnología o especialidad.</p>
+    <aside class="disclaimer"><p><strong>Antes de postular:</strong> información consultada el 03 de diciembre de 2026. Sueldos en USD brutos cuando el portal los publica; disponibilidad y condiciones pueden cambiar. Confirma detalles en el aviso original.</p><div><a href="https://www.getonbrd.cl/jobs/programming" target="_blank" rel="noopener noreferrer">Explorar Get on Board ↗</a><br><a href="https://www.chiletrabajos.cl/ofertasteletrabajo" target="_blank" rel="noopener noreferrer">Explorar Chiletrabajos ↗</a></div></aside>
+  </main>
+  <footer><div class="wrap">Radar remoto · Selección manual de ofertas públicas para profesionales en Chile.</div></footer>
+  <script>
+    const jobs = [...document.querySelectorAll('.job')];
+    const search = document.querySelector('#search');
+    const area = document.querySelector('#area');
+    const source = document.querySelector('#source');
+    const favorites = document.querySelector('#favorites');
+    let saved;
+    try { saved = new Set(JSON.parse(localStorage.getItem('radar-remoto-guardados') || '[]')); } catch { saved = new Set(); }
+    function filterJobs() {
+      const query = search.value.trim().toLocaleLowerCase('es');
+      let visible = 0;
+      for (const job of jobs) {
+        const match = (!query || job.textContent.toLocaleLowerCase('es').includes(query)) && (!area.value || job.dataset.area === area.value) && (!source.value || job.dataset.source === source.value) && (favorites.getAttribute('aria-pressed') !== 'true' || saved.has(job.dataset.id));
+        job.hidden = !match;
+        if (match) visible++;
+      }
+      document.querySelector('#count').textContent = `${visible} ${visible === 1 ? 'resultado' : 'resultados'}`;
+      document.querySelector('#empty').hidden = visible !== 0;
+    }
+    for (const job of jobs) {
+      const button = job.querySelector('.save');
+      function sync() { const active = saved.has(job.dataset.id); button.setAttribute('aria-pressed', String(active)); button.textContent = active ? '★ Guardado' : '☆ Guardar'; }
+      sync();
+      button.addEventListener('click', () => {
+        if (saved.has(job.dataset.id)) saved.delete(job.dataset.id); else saved.add(job.dataset.id);
+        try { localStorage.setItem('radar-remoto-guardados', JSON.stringify([...saved])); } catch { /* El filtrado funciona aunque el navegador bloquee el almacenamiento. */ }
+        sync(); filterJobs();
+      });
+    }
+    for (const control of [search, area, source]) control.addEventListener('input', filterJobs);
+    favorites.addEventListener('click', () => { const active = favorites.getAttribute('aria-pressed') !== 'true'; favorites.setAttribute('aria-pressed', String(active)); favorites.textContent = active ? '★ Mostrando guardados' : '☆ Ver guardados'; filterJobs(); });
+  </script>
+</body>
+</html>
